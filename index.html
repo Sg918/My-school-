@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pride International School | Cyberpunk Edition</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+body{
+    background:#0f0c29;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Neon Glow Animation */
+@keyframes glow {
+    0% { text-shadow: 0 0 5px #00f7ff, 0 0 10px #00f7ff; }
+    50% { text-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+    100% { text-shadow: 0 0 5px #00f7ff, 0 0 10px #00f7ff; }
+}
+
+/* Floating Animation */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Background animation */
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+header{
+    height:100vh;
+    background: linear-gradient(-45deg, #ff00cc, #3333ff, #00f7ff, #ff0066);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+header h1{
+    font-size:3rem;
+    animation: glow 2s infinite alternate;
+}
+
+header p{
+    margin-top:20px;
+    font-size:1.2rem;
+}
+
+button{
+    margin-top:30px;
+    padding:12px 25px;
+    border:none;
+    background:#00f7ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff00ff;
+    color:white;
+    box-shadow:0 0 20px #ff00ff;
+}
+
+/* Section Styling */
+section{
+    padding:60px 10%;
+    text-align:center;
+}
+
+.card-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    background:#1a1a2e;
+    width:300px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 15px #00f7ff;
+    transition:0.4s;
+    animation: float 4s ease-in-out infinite;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #ff00ff;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:15px;
+}
+
+footer{
+    background:black;
+    padding:20px;
+    text-align:center;
+    font-size:0.9rem;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Pride International School</h1>
+    <p>Welcome Shambhavi Pathak | Class 9</p>
+    <button onclick="scrollToSection()">Explore Campus</button>
+</header>
+
+<section id="about">
+    <h2 style="animation: glow 3s infinite alternate;">About Our School</h2>
+    <p style="margin-top:20px;">Empowering young minds with futuristic learning and innovation.</p>
+
+    <div class="card-container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1588072432836-e10032774350" alt="School Building">
+            <h3>Modern Infrastructure</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754" alt="Classroom">
+            <h3>Smart Classrooms</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178" alt="Students">
+            <h3>Creative Students</h3>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 style="animation: glow 3s infinite alternate;">Cyber Activities</h2>
+    <div class="card-container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f" alt="Robotics">
+            <h3>Robotics Lab</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7" alt="Library">
+            <h3>Digital Library</h3>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581090700227-1e8c0c0b3b88" alt="Coding">
+            <h3>Coding Club</h3>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Pride International School | Designed by Shambhavi Pathak (Class 9)
+</footer>
+
+<script>
+function scrollToSection(){
+    document.getElementById("about").scrollIntoView({behavior:"smooth"});
+}
+
+/* Cyber cursor effect */
+document.addEventListener("mousemove", function(e){
+    let cursor = document.createElement("div");
+    cursor.style.position = "fixed";
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+    cursor.style.width = "5px";
+    cursor.style.height = "5px";
+    cursor.style.background = "#00f7ff";
+    cursor.style.borderRadius = "50%";
+    cursor.style.pointerEvents = "none";
+    cursor.style.boxShadow = "0 0 10px #ff00ff";
+    document.body.appendChild(cursor);
+
+    setTimeout(()=>{ cursor.remove(); }, 500);
+});
+</script>
+
+</body>
+</html>
